@@ -48,3 +48,20 @@ Created a shared abstract BaseEntity class inside common-lib.
 - Follow DRY principle
 - Common audit fields across all entities
 - Centralized entity behavior
+
+## Decision-004
+
+Topic
+
+API Response Wrapper
+
+Decision
+
+Created a generic ApiResponse<T>.
+
+Reason
+
+- Consistent API contract
+- Compile-time type safety
+- Frontend simplicity
+- Reusable response model
