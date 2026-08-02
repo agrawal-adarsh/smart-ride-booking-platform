@@ -12,5 +12,13 @@
 
 - To keep success and error responses independent and simplify global exception handling.
 
+# Why custom exceptions?
+
+- To provide meaningful business errors, centralized handling, custom error codes, and better maintainability.ui
+
+# Why extend RuntimeException?
+
+- Business exceptions represent programming or business rule violations that generally should not be forced into checked exception handling. Using RuntimeException keeps service-layer code cleaner while allowing centralized handling through @ControllerAdvice.
+
 
 

@@ -78,3 +78,17 @@ Created a dedicated ErrorResponse class instead of reusing ApiResponse.
 - Cleaner separation of success and error responses
 - Easier global exception handling
 - Consistent error contract
+
+## Decision-006
+
+Topic:
+Exception Hierarchy
+
+Decision:
+Created custom business exception hierarchy.
+
+Reason:
+- Better readability
+- Centralized exception handling
+- Custom error codes
+- Clean service layer
