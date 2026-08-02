@@ -20,5 +20,16 @@
 
 - Business exceptions represent programming or business rule violations that generally should not be forced into checked exception handling. Using RuntimeException keeps service-layer code cleaner while allowing centralized handling through @ControllerAdvice.
 
+# Why use a constants class instead of hardcoded strings?
+
+- To avoid duplication, maintain consistency, reduce typos, and simplify maintenance.
+
+# Why private constructor for constants? Why final
+
+- Because the class only contains static constants and should never be instantiated,  and final because no one can inherit.
+
+# Why didn't you keep all error codes inside common-lib?
+
+- We intentionally kept only truly shared constants in the common library. Business-specific error codes belong to their respective bounded contexts because each microservice should evolve independently. This avoids unnecessary coupling and prevents unrelated services from requiring dependency updates whenever a single service introduces a new business error.
 
 

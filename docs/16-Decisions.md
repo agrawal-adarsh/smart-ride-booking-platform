@@ -92,3 +92,18 @@ Reason:
 - Centralized exception handling
 - Custom error codes
 - Clean service layer
+
+## Decision-007
+
+### Topic
+Centralized Constants
+
+### Decision
+
+Created ApiConstants classes.
+
+### Reason
+
+- Avoid hardcoded values
+- Improve consistency
+- Easier maintenance
