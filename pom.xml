@@ -12,7 +12,41 @@
     <version>1.0.0</version>
 
     <packaging>pom</packaging>
+    <modules>
+        <module>common-lib</module>
+    </modules>
 
     <name>Smart Ride Booking Platform</name>
+
+    <properties>
+
+    <java.version>25</java.version>
+
+    <spring.boot.version>3.5.5</spring.boot.version>
+
+    <maven.compiler.source>${java.version}</maven.compiler.source>
+
+    <maven.compiler.target>${java.version}</maven.compiler.target>
+
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+</properties>
+
+<dependencyManagement>
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.38</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+            <version>3.1.0</version>
+        </dependency>
+    </dependencies>
+</dependencyManagement>
 
 </project>

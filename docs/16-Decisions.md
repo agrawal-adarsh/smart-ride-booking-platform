@@ -1,12 +1,35 @@
-# 16 - Architectural Decisions
+## Decision-001
 
-## Key Decisions
-- Adopt microservices to isolate ride, payment, and notification concerns
-- Use PostgreSQL for transactional consistency and Redis for performance
-- Use Kafka to decouple asynchronous workflows
-- Containerize services with Docker and orchestrate with Kubernetes
-- Favor cloud-native deployment on AWS for scalability and reliability
+### Topic
+Project Structure
 
-## Trade-offs
-- Microservices add operational complexity compared with a monolith
-- Event-driven systems require stronger observability and idempotency handling
+### Decision
+Maven Multi Module Monorepo
+
+### Why?
+- Easy dependency management
+- Single repository
+- Interview friendly
+- Easier CI/CD
+
+### Alternatives Considered
+- Polyrepo
+
+### Status
+Accepted
+
+## Decision-002
+
+### Topic
+
+Common Library
+
+### Decision
+
+The common-lib module will be a plain Java library (JAR), not a Spring Boot application.
+
+### Reason
+
+- No executable application required.
+- Contains only shared code such as BaseEntity, ApiResponse, exceptions, utilities, validation, and constants.
+- Lightweight and reusable across all microservices.

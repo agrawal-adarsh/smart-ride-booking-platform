@@ -22,3 +22,10 @@ Smart Ride Booking Platform is a ride-hailing system inspired by Uber/Ola that s
 ## Assumptions and Scope
 - MVP covers rider, driver, booking, payment, and notification flows
 - Future scope includes multi-city expansion and advanced surge pricing
+
+## Sprint 1
+
+- Initialize Repository
+- Setup Parent Maven Project
+- Setup Documentation Structure
+- Configure Git Flow
