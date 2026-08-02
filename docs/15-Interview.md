@@ -8,5 +8,9 @@
 
 - A generic response wrapper allows us to return different payload types while maintaining a consistent API response structure. It provides compile-time type safety, avoids unnecessary casting, and improves code reusability. Using Object removes type safety and requires casting. Generics allow the compiler to validate the response type at compile time, reducing runtime errors.
 
+# Why separate ErrorResponse?
+
+- To keep success and error responses independent and simplify global exception handling.
+
 
 

@@ -65,3 +65,16 @@ Reason
 - Compile-time type safety
 - Frontend simplicity
 - Reusable response model
+
+## Decision-005
+
+### Topic
+Error Response Model
+
+### Decision
+Created a dedicated ErrorResponse class instead of reusing ApiResponse.
+
+### Reason
+- Cleaner separation of success and error responses
+- Easier global exception handling
+- Consistent error contract
