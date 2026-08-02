@@ -32,4 +32,29 @@
 
 - We intentionally kept only truly shared constants in the common library. Business-specific error codes belong to their respective bounded contexts because each microservice should evolve independently. This avoids unnecessary coupling and prevents unrelated services from requiring dependency updates whenever a single service introduces a new business error.
 
+# Why spring-data-jpa but not spring-boot-starter-data-jpa?
 
+- common-lib executable Spring Boot application nahi hai. Hume Tomcat, Hibernate auto-config, DataSource nahi chahiye. Hume sirf annotations aur Spring Data infrastructure chahiye.
+
+
+# @MappedSuperclass vs @Entity?
+
+- Applied on a parent class.
+- No table is created for the parent.
+- Child @Entity inherits all mapped fields.
+
+# @Version
+
+- @Version enables optimistic locking.
+- Hibernate includes the current version in the UPDATE statement.
+- If another transaction has already modified the row, the version won't match and Hibernate throws OptimisticLockException.
+- This prevents lost updates without locking the row.
+
+# @EntityListeners
+
+- listen auditing events 
+Insert -> createdAt -> Update -> updatedAt
+
+# Spring Data JPA dependency hai phir bhi jakarta.persistence-api alag kyu add ki?
+
+- spring-data-jpa Spring Data abstraction provide karta hai (Repositories, Auditing, etc.). jakarta.persistence-api JPA specification ke annotations (@Entity, @Column, @Version, @MappedSuperclass) provide karta hai. Hum annotation classes directly use kar rahe hain, isliye dependency classpath me available honi chahiye.

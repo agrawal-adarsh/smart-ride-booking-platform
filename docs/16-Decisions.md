@@ -107,3 +107,25 @@ Created ApiConstants classes.
 - Avoid hardcoded values
 - Improve consistency
 - Easier maintenance
+
+## Decision-008
+
+## BaseEntity
+
+All entities inherit from BaseEntity.
+
+### Common Audit Fields
+
+- created_at
+- created_by
+- updated_at
+- updated_by
+- deleted
+- version
+
+### Why?
+
+- DRY Principle
+- Optimistic Locking
+- Soft Delete
+- Auditing
