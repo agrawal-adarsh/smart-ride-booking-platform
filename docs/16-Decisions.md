@@ -33,3 +33,18 @@ The common-lib module will be a plain Java library (JAR), not a Spring Boot appl
 - No executable application required.
 - Contains only shared code such as BaseEntity, ApiResponse, exceptions, utilities, validation, and constants.
 - Lightweight and reusable across all microservices.
+
+## Decision-003
+
+### Topic
+BaseEntity
+
+### Decision
+Created a shared abstract BaseEntity class inside common-lib.
+
+### Why?
+
+- Avoid code duplication
+- Follow DRY principle
+- Common audit fields across all entities
+- Centralized entity behavior
