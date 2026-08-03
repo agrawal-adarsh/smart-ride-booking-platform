@@ -303,3 +303,16 @@ They always communicate with Config Server.
 - High concurrency
 - Lower thread consumption
 - Built on Netty instead of Tomcat
+
+# Why does API Gateway use Netty instead of Tomcat?
+
+- Spring Cloud Gateway is built on Spring WebFlux, which uses Reactor Netty as the default embedded server. Netty provides a non-blocking, event-driven architecture suitable for handling a large number of concurrent requests efficiently.
+
+## Gateway Startup Flow
+
+1. Fetch configuration from Config Server
+2. Prepare Environment
+3. Create ApplicationContext
+4. Initialize Beans
+5. Register with Eureka
+6. Start Netty Server

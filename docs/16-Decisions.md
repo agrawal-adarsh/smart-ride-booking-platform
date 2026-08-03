@@ -189,3 +189,7 @@ Spring Cloud Gateway with WebFlux.
 
 Reason:
 It provides a reactive, non-blocking API gateway suitable for high-concurrency microservices.
+
+## Gateway Startup Sequence
+
+Configuration is fetched before service registration to ensure externalized configuration is available before bean initialization and Eureka registration.
