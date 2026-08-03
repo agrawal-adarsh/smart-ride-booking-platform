@@ -239,3 +239,21 @@ So it's a trade-off between availability and accuracy.
 # Does Eureka perform load balancing?
 
 - No. Eureka is only a Service Registry. It returns the available instances. The client-side load balancer (Spring Cloud LoadBalancer) selects one of those instances based on its load-balancing algorithm.
+
+# Config Server configuration kaha store karta hai?
+
+- Config Server is only a configuration provider. By default it reads configuration from a Git repository and exposes it over HTTP to Config Clients.
+
+# Config Server aur Discovery Server me difference?
+
+| Discovery Server           | Config Server                      |
+| -------------------------- | ---------------------------------- |
+| Stores service instances   | Stores configuration               |
+| Eureka                     | Spring Cloud Config                |
+| Used for service discovery | Used for centralized configuration |
+| Returns host/port          | Returns properties/YAML            |
+
+# Why is Config Server contacted before beans are created?
+
+- Because Spring needs the external configuration before creating beans. Bean properties, @Value, @ConfigurationProperties, datasource configuration, Kafka configuration, Redis configuration, and many auto-configurations depend on the Environment being fully prepared before the ApplicationContext finishes initialization.
+

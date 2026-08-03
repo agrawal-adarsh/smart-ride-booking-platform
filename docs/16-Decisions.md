@@ -169,3 +169,15 @@ Responsibilities:
 
 Port:
 8761
+
+## Why Config Server?
+
+Instead of storing configuration in every microservice,
+we centralized configuration using Spring Cloud Config Server.
+
+Benefits:
+
+- Single source of truth
+- Easier environment management
+- No duplicated configuration
+- Better maintainability
