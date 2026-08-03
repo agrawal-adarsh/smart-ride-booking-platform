@@ -257,3 +257,33 @@ So it's a trade-off between availability and accuracy.
 
 - Because Spring needs the external configuration before creating beans. Bean properties, @Value, @ConfigurationProperties, datasource configuration, Kafka configuration, Redis configuration, and many auto-configurations depend on the Environment being fully prepared before the ApplicationContext finishes initialization.
 
+# Why doesn't Config Client read Git directly?
+
+- Because Config Server acts as a centralized configuration provider. Clients remain independent of the underlying storage. Today the backend may be Git; tomorrow it could be Vault, JDBC, S3, or another repository without changing the clients.
+
+# Internal @EnableConfigServer?
+
+- @EnableConfigServer -> Import Config Server Configuration -> Registers REST Controllers -> Registers EnvironmentRepository -> Registers PropertySource beans -> Exposes HTTP Endpoints
+
+# Example - Suppose User Service request bhejti hai. GET /user-service/default
+
+- HTTP Request -> EnvironmentController -> EnvironmentRepository -> GitEnvironmentRepository -> Read user-service.yml -> Merge application.yml -> Return JSON
+
+## Config Server
+
+Purpose:
+Provides centralized configuration to all microservices.
+
+Default Backend:
+Git Repository
+
+Clients never communicate directly with Git.
+They always communicate with Config Server.
+
+# What happens if you enable Config Server without configuring a backend repository?
+
+- Config Server starts creating its EnvironmentRepository during startup. By default it expects a Git backend. If no repository URI is configured, the ApplicationContext fails to start because the Config Server cannot provide configuration to clients.
+
+# Why does Config Server return JSON instead of the YAML file?
+
+- Spring Cloud Config converts configuration from the backend (Git, Vault, etc.) into a standard Environment representation. Clients consume this structured response, making the backend implementation transparent.
