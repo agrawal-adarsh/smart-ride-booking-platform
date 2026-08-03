@@ -14,6 +14,7 @@
     <modules>
         <module>common-lib</module>
         <module>discovery-service</module>
+        <module>config-service</module>
     </modules>
 
     <name>Smart Ride Booking Platform</name>
@@ -27,6 +28,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <spring.cloud.version>2025.0.0</spring.cloud.version>
+
+         <spring.data.version>3.5.5</spring.data.version>
 
     </properties>
 
@@ -48,7 +51,7 @@
             <dependency>
                 <groupId>org.springframework.data</groupId>
                 <artifactId>spring-data-jpa</artifactId>
-                <version>3.5.5</version>
+                <version>${spring.data.version}</version>
             </dependency>
 
             <dependency>
