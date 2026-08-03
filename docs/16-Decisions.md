@@ -146,3 +146,15 @@ Use Netflix Eureka as the service registry.
 - No hardcoded URLs
 - Load balancing support
 - Better scalability
+
+## @SpringBootApplication
+
+Combination of:
+
+- @Configuration
+- @EnableAutoConfiguration
+- @ComponentScan
+
+Purpose:
+
+Bootstraps the Spring Boot application.
