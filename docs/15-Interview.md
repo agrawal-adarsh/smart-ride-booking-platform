@@ -316,3 +316,39 @@ They always communicate with Config Server.
 4. Initialize Beans
 5. Register with Eureka
 6. Start Netty Server
+
+# Gateway request kaise bhejta hai?
+
+- Route = Request -> Predicate -> Filter -> URI
+example: 
+routes:
+  - id: user-service
+    uri: lb://USER-SERVICE
+    predicates:
+      - Path=/api/users/**
+/api/users/**-> Match -> USER-SERVICE -> LoadBalancer -> One Instance -> HTTP Call
+
+# uri: lb://USER-SERVICE
+
+- lb (Load Balancer)
+- lb://USER-SERVICE -> Discovery Client -> Eureka -> USER-SERVICE Instances -> Spring Cloud LoadBalancer -> Choose One -> HTTP Request
+
+# Difference http://localhost:8081 vs lb://USER-SERVICE
+
+| Hardcoded URL         | lb://               |
+| --------------------- | ------------------- |
+| Static                | Dynamic             |
+| Instance fixed        | Eureka lookup       |
+| No Load Balancing     | Load Balanced       |
+| Breaks on port change | Works automatically |
+
+# Why Discovery Locator?
+
+- Discovery Locator automatically creates routes for all services registered in Eureka, reducing manual route configuration and enabling dynamic service discovery.
+
+## lb://
+
+lb stands for Load Balancer.
+Gateway asks Eureka for all instances.
+Spring Cloud LoadBalancer selects one instance.
+Gateway forwards request.

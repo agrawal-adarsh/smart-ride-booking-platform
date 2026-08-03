@@ -193,3 +193,10 @@ It provides a reactive, non-blocking API gateway suitable for high-concurrency m
 ## Gateway Startup Sequence
 
 Configuration is fetched before service registration to ensure externalized configuration is available before bean initialization and Eureka registration.
+
+Decision:
+Dynamic routing using Discovery Locator.
+
+Reason:
+Avoid hardcoded routes.
+Automatically discover newly registered services.
