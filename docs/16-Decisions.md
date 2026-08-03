@@ -158,3 +158,14 @@ Combination of:
 Purpose:
 
 Bootstraps the Spring Boot application.
+
+## Discovery Service
+
+Responsibilities:
+- Service Registry
+- Service Discovery
+- Instance Health Tracking
+- Registry Management
+
+Port:
+8761
