@@ -13,6 +13,7 @@
     <packaging>pom</packaging>
     <modules>
         <module>common-lib</module>
+        <module>discovery-service</module>
     </modules>
 
     <name>Smart Ride Booking Platform</name>

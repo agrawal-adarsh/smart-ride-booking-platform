@@ -129,3 +129,20 @@ All entities inherit from BaseEntity.
 - Optimistic Locking
 - Soft Delete
 - Auditing
+
+## Decision-008
+
+### Topic
+
+Service Discovery
+
+### Decision
+
+Use Netflix Eureka as the service registry.
+
+### Reason
+
+- Dynamic service discovery
+- No hardcoded URLs
+- Load balancing support
+- Better scalability

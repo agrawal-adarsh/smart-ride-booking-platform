@@ -58,3 +58,13 @@ Insert -> createdAt -> Update -> updatedAt
 # Spring Data JPA dependency hai phir bhi jakarta.persistence-api alag kyu add ki?
 
 - spring-data-jpa Spring Data abstraction provide karta hai (Repositories, Auditing, etc.). jakarta.persistence-api JPA specification ke annotations (@Entity, @Column, @Version, @MappedSuperclass) provide karta hai. Hum annotation classes directly use kar rahe hain, isliye dependency classpath me available honi chahiye.
+
+# Why do we need Eureka?
+
+Without Eureka:
+- Services communicate using hardcoded host and port.
+- Any port or instance change requires configuration updates.
+
+With Eureka:
+- Services register themselves with the registry.
+- Other services discover them using the service name.
