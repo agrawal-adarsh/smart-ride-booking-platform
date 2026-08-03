@@ -287,3 +287,19 @@ They always communicate with Config Server.
 # Why does Config Server return JSON instead of the YAML file?
 
 - Spring Cloud Config converts configuration from the backend (Git, Vault, etc.) into a standard Environment representation. Clients consume this structured response, making the backend implementation transparent.
+
+# Why API Gateway instead of exposing every microservice directly?
+
+- API Gateway provides a single entry point for clients. It centralizes cross-cutting concerns such as authentication, authorization, routing, rate limiting, logging, monitoring, CORS, and load balancing, allowing business services to focus only on business logic.
+
+# Why does Spring Cloud Gateway use WebFlux instead of Spring MVC?
+
+- Spring Cloud Gateway is built on Project Reactor and Spring WebFlux. It uses a non-blocking, event-driven architecture, allowing it to handle a large number of concurrent requests efficiently with fewer threads.
+
+## Why Spring Cloud Gateway uses WebFlux?
+
+- Non-blocking I/O
+- Reactive Programming
+- High concurrency
+- Lower thread consumption
+- Built on Netty instead of Tomcat

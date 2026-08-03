@@ -181,3 +181,11 @@ Benefits:
 - Easier environment management
 - No duplicated configuration
 - Better maintainability
+
+## API Gateway Technology
+
+Decision:
+Spring Cloud Gateway with WebFlux.
+
+Reason:
+It provides a reactive, non-blocking API gateway suitable for high-concurrency microservices.
