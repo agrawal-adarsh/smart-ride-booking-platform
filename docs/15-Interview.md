@@ -68,3 +68,28 @@ Without Eureka:
 With Eureka:
 - Services register themselves with the registry.
 - Other services discover them using the service name.
+
+# What is BOM?
+
+- A Bill of Materials (BOM) is a special Maven POM that centralizes dependency versions. By importing the BOM in dependencyManagement, child modules can declare Spring Boot and Spring Cloud dependencies without specifying versions, ensuring compatibility across the project.
+
+## Why use Spring Boot BOM?
+
+- Centralized dependency version management.
+- Child modules don't specify versions.
+- Prevents incompatible dependency combinations.
+
+## What is a BOM?
+
+- Bill Of Materials.
+- Imported inside dependencyManagement.
+- Provides compatible versions for a family of libraries.
+
+# Difference between <dependencies> and <dependencyManagement>?
+
+- <dependencies>: Adds libraries to the module's classpath.
+- <dependencyManagement>: Centralizes versions and configuration. Child modules must still declare the dependency in <dependencies> to actually use it.
+
+# Why pluginManagement?
+
+- 
