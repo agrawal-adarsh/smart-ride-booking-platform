@@ -15,6 +15,7 @@
         <module>common-lib</module>
         <module>discovery-service</module>
         <module>config-service</module>
+        <module>api-gateway</module>
     </modules>
 
     <name>Smart Ride Booking Platform</name>
