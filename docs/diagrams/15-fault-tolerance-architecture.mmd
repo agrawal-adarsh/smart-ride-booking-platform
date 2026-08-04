@@ -1,29 +1,31 @@
-```mermaid
 flowchart TD
 
-Client
+Client[Client]
 
-↓
+Gateway[API Gateway]
 
-API Gateway
+LB[Spring Cloud LoadBalancer]
 
-↓
+A[Service Instance A]
 
-LoadBalancer
+B[Service Instance B]
 
-↓
+C[Service Instance C]
 
-Service Instance A
+CB[Circuit Breaker]
 
-Service Instance B
+Fallback[Fallback Response]
 
-Service Instance C
+Client --> Gateway
 
-Service Instance B -. Failed .-> CircuitBreaker
+Gateway --> LB
 
-CircuitBreaker --> Fallback
+LB --> A
 
-LoadBalancer --> Service Instance A
+LB --> B
 
-LoadBalancer --> Service Instance C
-```
+LB --> C
+
+B -. Service Failure .-> CB
+
+CB --> Fallback

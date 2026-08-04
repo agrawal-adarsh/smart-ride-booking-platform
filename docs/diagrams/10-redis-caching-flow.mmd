@@ -1,29 +1,25 @@
-```mermaid
 flowchart TD
 
-Client
+Client[Client]
+Gateway[API Gateway]
+Booking[Booking Service]
 
-↓
+Cache{Cache Hit?}
 
-API Gateway
+Redis[(Redis)]
 
-↓
+DB[(PostgreSQL)]
 
-Booking Service
+Client --> Gateway
+Gateway --> Booking
 
-↓
+Booking --> Cache
 
-Cache Check
+Cache -->|Yes| Redis
+Cache -->|No| DB
 
-Cache Check -->|Cache Hit| Redis
+DB --> Redis
+Redis --> Booking
 
-Cache Check -->|Cache Miss| PostgreSQL
-
-PostgreSQL --> Redis
-
-Redis --> Booking Service
-
-Booking Service --> API Gateway
-
-API Gateway --> Client
-```
+Booking --> Gateway
+Gateway --> Client

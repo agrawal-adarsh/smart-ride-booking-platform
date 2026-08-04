@@ -1,33 +1,32 @@
-```mermaid
 flowchart TD
 
-Start[Application Starts]
+Start([Application Starts])
 
-Main[main()]
+Main["main()"]
 
-Run[SpringApplication.run()]
+Run["SpringApplication.run()"]
 
-Context[Create ApplicationContext]
+Context["Create ApplicationContext"]
 
-Scan[Component Scan]
+Scan["Component Scan"]
 
-AutoConfig[Auto Configuration]
+AutoConfig["Auto Configuration"]
 
-Beans[Bean Creation]
+Beans["Bean Creation"]
 
-DI[Dependency Injection]
+DI["Dependency Injection"]
 
-PostConstruct[@PostConstruct]
+PostConstruct["PostConstruct Callback"]
 
-Server[Start Embedded Server]
+Server["Start Embedded Server"]
 
-Config[Load Configuration from Config Server]
+Config["Load Configuration from Config Server"]
 
-Discovery[Register with Discovery Server]
+Discovery["Register with Discovery Server"]
 
-Actuator[Expose Health Endpoints]
+Actuator["Expose Health Endpoints"]
 
-Ready[Application Ready]
+Ready([Application Ready])
 
 Start --> Main
 
@@ -54,4 +53,3 @@ Config --> Discovery
 Discovery --> Actuator
 
 Actuator --> Ready
-```
