@@ -352,3 +352,7 @@ lb stands for Load Balancer.
 Gateway asks Eureka for all instances.
 Spring Cloud LoadBalancer selects one instance.
 Gateway forwards request.
+
+# Why these microservices?
+
+- Each microservice owns a single business capability following the Single Responsibility Principle and Domain-Driven Design (DDD). This allows services to be independently developed, deployed, scaled, and maintained without affecting other services.

@@ -1,0 +1,65 @@
+```mermaid
+flowchart TD
+
+    Client[Web / Mobile Client]
+
+    Gateway[API Gateway]
+
+    Eureka[Discovery Server]
+
+    Config[Config Server]
+
+    Git[(Git Repository)]
+
+    User[User Service]
+
+    Booking[Booking Service]
+
+    Ride[Ride Service]
+
+    Payment[Payment Service]
+
+    Notification[Notification Service]
+
+    Kafka[(Apache Kafka)]
+
+    UserDB[(PostgreSQL)]
+
+    BookingDB[(PostgreSQL)]
+
+    RideDB[(PostgreSQL)]
+
+    PaymentDB[(PostgreSQL)]
+
+    NotificationDB[(PostgreSQL)]
+
+    Client --> Gateway
+
+    Gateway --> Eureka
+
+    Gateway --> User
+    Gateway --> Booking
+    Gateway --> Ride
+    Gateway --> Payment
+    Gateway --> Notification
+
+    User --> Config
+    Booking --> Config
+    Ride --> Config
+    Payment --> Config
+    Notification --> Config
+
+    Config --> Git
+
+    User --> UserDB
+    Booking --> BookingDB
+    Ride --> RideDB
+    Payment --> PaymentDB
+    Notification --> NotificationDB
+
+    Booking -. Events .-> Kafka
+    Ride -. Events .-> Kafka
+    Payment -. Events .-> Kafka
+
+    Kafka -. Consume .-> Notification
+```

@@ -1,0 +1,57 @@
+```mermaid
+flowchart TD
+
+Client[Web / Mobile Client]
+
+Ingress[API Gateway]
+
+Config[Config Server]
+
+Discovery[Discovery Server]
+
+User[User Service]
+
+Booking[Booking Service]
+
+Ride[Ride Service]
+
+Payment[Payment Service]
+
+Notification[Notification Service]
+
+UserDB[(user_db)]
+
+BookingDB[(booking_db)]
+
+RideDB[(ride_db)]
+
+PaymentDB[(payment_db)]
+
+NotificationDB[(notification_db)]
+
+Client --> Ingress
+
+Ingress --> User
+Ingress --> Booking
+Ingress --> Ride
+Ingress --> Payment
+Ingress --> Notification
+
+User --> Config
+Booking --> Config
+Ride --> Config
+Payment --> Config
+Notification --> Config
+
+User --> Discovery
+Booking --> Discovery
+Ride --> Discovery
+Payment --> Discovery
+Notification --> Discovery
+
+User --> UserDB
+Booking --> BookingDB
+Ride --> RideDB
+Payment --> PaymentDB
+Notification --> NotificationDB
+```

@@ -1,0 +1,17 @@
+```mermaid
+flowchart LR
+
+Client --> Gateway
+
+Gateway --> BookingService
+
+BookingService --> RideService
+
+RideService --> PaymentService
+
+RideService -. RideCompletedEvent .-> Kafka
+
+PaymentService -. PaymentCompletedEvent .-> Kafka
+
+Kafka --> NotificationService
+```
