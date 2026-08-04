@@ -1,0 +1,29 @@
+```mermaid
+flowchart TD
+
+Client
+
+↓
+
+API Gateway
+
+↓
+
+Booking Service
+
+↓
+
+Cache Check
+
+Cache Check -->|Cache Hit| Redis
+
+Cache Check -->|Cache Miss| PostgreSQL
+
+PostgreSQL --> Redis
+
+Redis --> Booking Service
+
+Booking Service --> API Gateway
+
+API Gateway --> Client
+```

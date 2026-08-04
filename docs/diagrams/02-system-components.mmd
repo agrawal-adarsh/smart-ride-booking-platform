@@ -1,0 +1,59 @@
+```mermaid
+flowchart LR
+
+subgraph Infrastructure
+
+Gateway[API Gateway]
+
+Config[Config Server]
+
+Discovery[Discovery Server]
+
+Kafka[Apache Kafka]
+
+Redis[Redis]
+
+end
+
+subgraph Business Services
+
+User[User Service]
+
+Booking[Booking Service]
+
+Ride[Ride Service]
+
+Payment[Payment Service]
+
+Notification[Notification Service]
+
+end
+
+Gateway --> User
+Gateway --> Booking
+Gateway --> Ride
+Gateway --> Payment
+Gateway --> Notification
+
+User --> Config
+Booking --> Config
+Ride --> Config
+Payment --> Config
+Notification --> Config
+
+User --> Discovery
+Booking --> Discovery
+Ride --> Discovery
+Payment --> Discovery
+Notification --> Discovery
+
+Booking --> Kafka
+Ride --> Kafka
+Payment --> Kafka
+
+Notification --> Kafka
+
+Booking --> Redis
+Ride --> Redis
+User --> Redis
+```

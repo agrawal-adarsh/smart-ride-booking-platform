@@ -1,0 +1,57 @@
+```mermaid
+flowchart TD
+
+Start[Application Starts]
+
+Main[main()]
+
+Run[SpringApplication.run()]
+
+Context[Create ApplicationContext]
+
+Scan[Component Scan]
+
+AutoConfig[Auto Configuration]
+
+Beans[Bean Creation]
+
+DI[Dependency Injection]
+
+PostConstruct[@PostConstruct]
+
+Server[Start Embedded Server]
+
+Config[Load Configuration from Config Server]
+
+Discovery[Register with Discovery Server]
+
+Actuator[Expose Health Endpoints]
+
+Ready[Application Ready]
+
+Start --> Main
+
+Main --> Run
+
+Run --> Context
+
+Context --> Scan
+
+Scan --> AutoConfig
+
+AutoConfig --> Beans
+
+Beans --> DI
+
+DI --> PostConstruct
+
+PostConstruct --> Server
+
+Server --> Config
+
+Config --> Discovery
+
+Discovery --> Actuator
+
+Actuator --> Ready
+```

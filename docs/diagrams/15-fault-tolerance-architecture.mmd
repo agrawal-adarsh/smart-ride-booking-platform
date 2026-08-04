@@ -1,0 +1,29 @@
+```mermaid
+flowchart TD
+
+Client
+
+↓
+
+API Gateway
+
+↓
+
+LoadBalancer
+
+↓
+
+Service Instance A
+
+Service Instance B
+
+Service Instance C
+
+Service Instance B -. Failed .-> CircuitBreaker
+
+CircuitBreaker --> Fallback
+
+LoadBalancer --> Service Instance A
+
+LoadBalancer --> Service Instance C
+```

@@ -1,0 +1,25 @@
+```mermaid
+flowchart LR
+
+Client
+
+Gateway[API Gateway]
+
+JWT[JWT Validation]
+
+Booking[Booking Service]
+
+Ride[Ride Service]
+
+Payment[Payment Service]
+
+Client --> Gateway
+
+Gateway --> JWT
+
+JWT --> Booking
+
+JWT --> Ride
+
+JWT --> Payment
+```

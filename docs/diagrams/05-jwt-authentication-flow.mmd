@@ -1,0 +1,30 @@
+```mermaid
+sequenceDiagram
+
+participant Client
+participant Gateway
+participant UserService
+participant BookingService
+
+Client->>Gateway: Login Request
+
+Gateway->>UserService: Authenticate User
+
+UserService->>UserService: Validate Credentials
+
+UserService-->>Gateway: Generate JWT
+
+Gateway-->>Client: JWT Token
+
+Client->>Gateway: Request + JWT
+
+Gateway->>Gateway: Validate JWT
+
+Gateway->>BookingService: Forward Request
+
+BookingService->>BookingService: Verify Roles & Permissions
+
+BookingService-->>Gateway: Response
+
+Gateway-->>Client: Response
+```

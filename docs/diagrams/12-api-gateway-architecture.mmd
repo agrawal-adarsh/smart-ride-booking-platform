@@ -1,0 +1,35 @@
+```mermaid
+flowchart TD
+
+Client[Web / Mobile Client]
+
+Gateway[API Gateway]
+
+Eureka[Discovery Server]
+
+User[User Service]
+
+Booking[Booking Service]
+
+Ride[Ride Service]
+
+Payment[Payment Service]
+
+Notification[Notification Service]
+
+Client --> Gateway
+
+Gateway --> Eureka
+
+Eureka --> Gateway
+
+Gateway --> User
+
+Gateway --> Booking
+
+Gateway --> Ride
+
+Gateway --> Payment
+
+Gateway --> Notification
+```

@@ -1,0 +1,33 @@
+```mermaid
+flowchart LR
+
+UserService
+
+BookingService
+
+RideService
+
+PaymentService
+
+NotificationService
+
+Logstash
+
+Elasticsearch
+
+Kibana
+
+UserService --> Logstash
+
+BookingService --> Logstash
+
+RideService --> Logstash
+
+PaymentService --> Logstash
+
+NotificationService --> Logstash
+
+Logstash --> Elasticsearch
+
+Elasticsearch --> Kibana
+```

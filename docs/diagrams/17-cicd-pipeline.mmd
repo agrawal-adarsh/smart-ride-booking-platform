@@ -1,0 +1,49 @@
+```mermaid
+flowchart LR
+
+Developer
+
+Feature[Feature Branch]
+
+PR[Pull Request]
+
+Review[Code Review]
+
+Develop[Develop Branch]
+
+Build[Build]
+
+Test[Unit Tests]
+
+Sonar[SonarQube]
+
+Docker[Docker Image]
+
+Registry[Container Registry]
+
+Kubernetes[Kubernetes]
+
+Production[Production]
+
+Developer --> Feature
+
+Feature --> PR
+
+PR --> Review
+
+Review --> Develop
+
+Develop --> Build
+
+Build --> Test
+
+Test --> Sonar
+
+Sonar --> Docker
+
+Docker --> Registry
+
+Registry --> Kubernetes
+
+Kubernetes --> Production
+```

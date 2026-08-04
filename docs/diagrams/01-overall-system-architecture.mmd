@@ -1,0 +1,86 @@
+```mermaid
+flowchart TD
+
+Client[Web / Mobile Client]
+
+Gateway[API Gateway]
+
+Config[Config Server]
+
+Discovery[Discovery Server]
+
+User[User Service]
+
+Booking[Booking Service]
+
+Ride[Ride Service]
+
+Payment[Payment Service]
+
+Notification[Notification Service]
+
+Kafka[(Apache Kafka)]
+
+Redis[(Redis)]
+
+UserDB[(user_db)]
+
+BookingDB[(booking_db)]
+
+RideDB[(ride_db)]
+
+PaymentDB[(payment_db)]
+
+NotificationDB[(notification_db)]
+
+Prometheus[Prometheus]
+
+Grafana[Grafana]
+
+ELK[ELK Stack]
+
+Client --> Gateway
+
+Gateway --> User
+Gateway --> Booking
+Gateway --> Ride
+Gateway --> Payment
+Gateway --> Notification
+
+User --> Config
+Booking --> Config
+Ride --> Config
+Payment --> Config
+Notification --> Config
+
+User --> Discovery
+Booking --> Discovery
+Ride --> Discovery
+Payment --> Discovery
+Notification --> Discovery
+
+Booking -. Publish Event .-> Kafka
+Ride -. Publish Event .-> Kafka
+Payment -. Publish Event .-> Kafka
+
+Kafka -. Consume .-> Notification
+
+User --> Redis
+Booking --> Redis
+Ride --> Redis
+
+User --> UserDB
+Booking --> BookingDB
+Ride --> RideDB
+Payment --> PaymentDB
+Notification --> NotificationDB
+
+Gateway --> Prometheus
+Prometheus --> Grafana
+
+User --> ELK
+Booking --> ELK
+Ride --> ELK
+Payment --> ELK
+Notification --> ELK
+```

@@ -1,0 +1,21 @@
+```mermaid
+sequenceDiagram
+
+participant Service
+participant Eureka
+participant Gateway
+
+Service->>Eureka: Register Service
+
+loop Every 30 Seconds
+
+Service->>Eureka: Heartbeat
+
+end
+
+Gateway->>Eureka: Discover Service
+
+Eureka-->>Gateway: Healthy Instance
+
+Gateway->>Service: Forward Request
+```

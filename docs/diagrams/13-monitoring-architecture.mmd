@@ -1,0 +1,21 @@
+```mermaid
+flowchart LR
+
+Application[Microservices]
+
+Actuator[Spring Boot Actuator]
+
+Micrometer[Micrometer]
+
+Prometheus[Prometheus]
+
+Grafana[Grafana]
+
+Application --> Actuator
+
+Actuator --> Micrometer
+
+Micrometer --> Prometheus
+
+Prometheus --> Grafana
+```

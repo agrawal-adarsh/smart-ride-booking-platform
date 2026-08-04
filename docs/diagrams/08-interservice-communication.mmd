@@ -1,0 +1,29 @@
+```mermaid
+flowchart LR
+
+Gateway[API Gateway]
+
+Booking[Booking Service]
+
+Ride[Ride Service]
+
+Payment[Payment Service]
+
+Kafka[(Apache Kafka)]
+
+Notification[Notification Service]
+
+Gateway --> Booking
+
+Booking --> Ride
+
+Booking --> Payment
+
+Booking -. Publish Event .-> Kafka
+
+Ride -. Publish Event .-> Kafka
+
+Payment -. Publish Event .-> Kafka
+
+Kafka -. Consume .-> Notification
+```

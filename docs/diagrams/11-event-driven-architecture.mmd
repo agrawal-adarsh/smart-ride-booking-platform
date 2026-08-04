@@ -1,0 +1,27 @@
+```mermaid
+flowchart LR
+
+BookingService
+
+RideService
+
+PaymentService
+
+Kafka[(Apache Kafka)]
+
+NotificationService
+
+AnalyticsService
+
+BookingService -->|RideBookedEvent| Kafka
+
+RideService -->|RideStartedEvent| Kafka
+
+RideService -->|RideCompletedEvent| Kafka
+
+PaymentService -->|PaymentCompletedEvent| Kafka
+
+Kafka --> NotificationService
+
+Kafka --> AnalyticsService
+```

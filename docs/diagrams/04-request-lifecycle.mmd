@@ -1,0 +1,33 @@
+```mermaid
+sequenceDiagram
+
+participant Client
+participant Gateway
+participant Eureka
+participant Booking
+participant Ride
+participant Kafka
+participant Notification
+
+Client->>Gateway: HTTP Request + JWT
+
+Gateway->>Gateway: Validate JWT
+
+Gateway->>Eureka: Discover Service
+
+Eureka-->>Gateway: Service Instance
+
+Gateway->>Booking: Forward Request
+
+Booking->>Ride: REST API
+
+Ride-->>Booking: Response
+
+Booking-->>Gateway: Booking Response
+
+Booking-->>Kafka: Publish RideBookedEvent
+
+Kafka-->>Notification: Consume Event
+
+Gateway-->>Client: HTTP Response
+```

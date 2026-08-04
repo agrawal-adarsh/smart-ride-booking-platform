@@ -1,0 +1,19 @@
+```mermaid
+sequenceDiagram
+
+participant Service
+
+participant ConfigServer
+
+participant GitRepository
+
+Service->>ConfigServer: Request Configuration
+
+ConfigServer->>GitRepository: Read Configuration
+
+GitRepository-->>ConfigServer: Configuration Files
+
+ConfigServer-->>Service: Application Configuration
+
+Service->>Service: Initialize Application
+```

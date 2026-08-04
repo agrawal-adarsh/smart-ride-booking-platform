@@ -356,3 +356,158 @@ Gateway forwards request.
 # Why these microservices?
 
 - Each microservice owns a single business capability following the Single Responsibility Principle and Domain-Driven Design (DDD). This allows services to be independently developed, deployed, scaled, and maintained without affecting other services.
+
+# JWT validate sirf Gateway kare ya har service?
+
+- API Gateway performs the primary JWT validation before routing the request.
+- Business services perform authorization checks based on user roles and business rules. For highly sensitive operations, services may also validate JWT claims to provide defense in depth.
+
+# Config Server pehle start kyu hota hai?
+
+- Because every microservice depends on externalized configuration during startup.
+- Without the Config Server, services cannot load application properties such as database configuration, Eureka server URL, Kafka brokers, Redis configuration, and security settings. Therefore, the Config Server must be available before business services start.
+
+# Eureka pehle ya Config Server?
+
+1. Config Server
+2. Discovery Server
+3. Business Services
+4. API Gateway
+
+- Business services ko pehle configuration chahiye.
+- Uske baad hi Eureka me register kar sakte hain.
+- Gateway sabse last me aata hai taaki uske paas saare registered services available hon.
+
+# Ride complete hone ke baad Notification Service ko kaise inform karoge?
+
+- Ride Service -> Publish RideCompletedEvent -> Apache Kafka -> Notification Service -> Email, SMS, Push Notification
+
+# Payment Service ko REST se call karoge ya Kafka se?
+
+- Payment authorization (user is waiting) → REST API
+- Payment success notification / receipt generation → Kafka Event
+
+# Why Redis instead of storing everything directly in PostgreSQL?
+
+- Because PostgreSQL is optimized for persistent storage, whereas Redis is an in-memory data store optimized for extremely fast read operations.
+- Frequently accessed data is served from Redis, reducing database load and improving application response time.
+
+# Cache Hit aur Cache Miss kya hota hai?
+
+- Cache Hit -> Data available in Redis -> Return immediately
+------------------------
+- Cache Miss -> Query PostgreSQL -> Store in Redis -> Return Response
+
+# REST aur Kafka ek saath kyu use kiya?
+
+- REST -> Immediate response -> User is waiting
+------------------------
+- Kafka -> Background processing -> User is NOT waiting
+Example:
+- REST
+   - Book Ride
+   - Make Payment
+   - Get Ride Details
+- Kafka
+   - Send Notification
+   - Generate Analytics
+   - Update Dashboard
+   - Loyalty Points
+   - Audit Logging
+
+# RideCompletedEvent ke multiple consumers ho sakte hain?
+
+Ride Service
+
+↓
+
+RideCompletedEvent
+
+↓
+
+Kafka Topic
+
+↙           ↓            ↘
+
+Payment     Notification     Analytics
+Service      Service          Service
+
+Ek hi event ko multiple services consume kar sakti hain bina Ride Service ko unke baare me kuch pata hue. Yehi event-driven architecture ka sabse bada advantage hai.
+
+# Gateway business logic kyu nahi rakhta?
+
+- Because the API Gateway is an infrastructure component, not a business component.
+- Its responsibility is to handle cross-cutting concerns such as routing, authentication, service discovery, and request filtering.
+- Business logic should remain inside the respective microservices to maintain separation of concerns.
+
+# Gateway ko service ka IP kaise pata chalta hai?
+
+- Client -> API Gateway -> Discovery Server (Eureka) -> Healthy Service Instance -> Spring Cloud LoadBalancer -> Target Microservice
+
+Gateway kabhi hardcoded URL use nahi karta; woh Eureka se available instances leta hai aur LoadBalancer ek healthy instance choose karta hai.
+
+# Actuator aur Prometheus me difference kya hai?
+
+- Spring Boot Actuator -> Exposes metrics
+-----------------------
+- Prometheus -> Collects & stores metrics
+-----------------------
+- Grafana -> Visualizes metrics
+
+# Micrometer ka role kya hai?
+
+- Application -> Micrometer -> Converts application metrics -> Prometheus compatible format -> Prometheus
+
+# ELK Stack ka flow explain karo.
+
+- Microservice -> Generate Logs -> Logstash -> Elasticsearch -> Kibana Dashboard
+
+# Logs local file me hi kyu nahi rakhte?
+
+- Because in a distributed microservices architecture there may be multiple instances of each service running across different servers or Kubernetes pods.
+- Keeping logs locally makes troubleshooting difficult.
+- Centralized logging aggregates logs from all instances into a single searchable platform, enabling efficient debugging and production monitoring.
+
+# Booking Service se Ride Service call fail ho gaya. Kya hoga?
+
+- Booking Service -> Ride Service -> Timeout -> Retry -> Still Failed -> Circuit Breaker Opens -> Fallback Response / Error Response -> Client
+
+# Kafka producer event bhej diya aur Notification Service down hai?
+
+- Ride Service -> Kafka Topic -> Notification Service Down -> Event remains in Kafka -> Notification Service Restarts -> Consumes Pending Event
+
+# Authentication aur Authorization me difference?
+
+- Authentication -> Who are you? -> JWT Generated
+----------------------------
+- Authorization -> What are you allowed to do? -> Role Verification
+
+# JWT ko Gateway validate kare ya Service?
+
+- Client -> Gateway -> JWT Validation -> Business Service -> Role Validation -> Business Logic
+
+# Developer code push karta hai uske baad kya hota hai?
+
+- Developer -> Feature Branch -> Commit -> Push -> Pull Request -> Code Review -> Merge to Develop -> GitHub Actions -> Build -> Unit Tests -> SonarQube -> Docker Build -> Container Registry -> Kubernetes Deployment -> Production
+
+# CI aur CD me difference?
+
+- CI -> Build, Test, Quality Check
+------------------------
+- CD -> Deploy -> Kubernetes -> Production
+
+# Agar company kahe ki 10x traffic aa gaya to architecture me kya change karoge?
+
+Current Platform -> Horizontal Scaling -> Kubernetes HPA -> Redis Optimization -> Kafka Partition Scaling -> Database Read Replicas -> Multi-Region Deployment
+
+# Future me architecture ko aur mature kaise banaoge?
+
+- Service Mesh (Istio)
+- Distributed Tracing (OpenTelemetry + Jaeger)
+- Multi-Region Deployment
+- Blue-Green Deployment
+- Canary Releases
+- Secret Management
+- Auto Scaling
+- API Versioning
+
