@@ -22,6 +22,8 @@ The platform is designed for containerized deployment using Docker and Kubernete
 
 ### Figure 1: Overall System Architecture
 
+![Overall System Architecture](diagrams/generated/01-overall-system-architecture.svg)
+
 **Source:** `docs/diagrams/01-overall-system-architecture.mmd`
 
 The above diagram presents the complete runtime architecture of the Smart Ride Booking Platform. External client requests enter through the API Gateway, while infrastructure services such as the Config Server and Discovery Server support service configuration and registration. Business services communicate using REST APIs and Apache Kafka events, maintain independent PostgreSQL databases, leverage Redis for caching, and expose operational metrics and logs for monitoring through Prometheus, Grafana, and the ELK Stack.
@@ -82,6 +84,8 @@ Consumes business events from Apache Kafka and delivers notifications through em
 
 ### Figure 2: System Components
 
+![System Components](diagrams/generated/02-system-components.svg)
+
 **Source:** `docs/diagrams/02-system-components.mmd`
 
 The diagram illustrates the logical grouping of infrastructure services and business services within the Smart Ride Booking Platform. Infrastructure components provide common platform capabilities, while business services implement domain-specific functionality. Together they form the core runtime architecture of the application.
@@ -109,6 +113,8 @@ The following sequence describes the complete startup lifecycle of a typical mic
 13. The application is marked as ready to receive client requests.
 
 ### Figure 3: Application Startup Sequence
+
+![Application Startup Sequence](diagrams/generated/03-application-startup-sequence.svg)
 
 **Source:** `docs/diagrams/03-application-startup-sequence.mmd`
 
@@ -149,6 +155,8 @@ The following sequence illustrates the lifecycle of a typical ride booking reque
 
 ### Figure 4: Request Lifecycle
 
+![Request Lifecycle](diagrams/generated/04-request-lifecycle.svg)
+
 **Source:** `docs/diagrams/04-request-lifecycle.mmd`
 
 The above sequence diagram illustrates the complete lifecycle of a client request. Every request enters through the API Gateway, where authentication and routing are performed. Service discovery is handled through Eureka, business processing occurs within the target microservice, and asynchronous events are published to Apache Kafka whenever required. Finally, the processed response is returned to the client through the API Gateway.
@@ -185,6 +193,8 @@ After successful authentication, the client receives a JWT access token. This to
 
 **Purpose:** Illustrates the complete authentication and authorization process using JWT.
 
+![Jwt Authentication Flow](diagrams/generated/05-jwt-authentication-flow.svg)
+
 **Source:** `docs/diagrams/05-jwt-authentication-flow.mmd`
 
 The above sequence diagram illustrates the authentication and authorization workflow. A user first authenticates with the User Service to obtain a JWT access token. For every subsequent request, the client includes the token in the Authorization header. The API Gateway validates the JWT before forwarding the request to the appropriate business service, where authorization checks based on user roles and permissions are performed.
@@ -220,6 +230,8 @@ The Discovery Server continuously monitors registered service instances through 
 
 **Purpose:** Illustrates how services register with Eureka and are discovered by other services.
 
+![Service Discovery Flow](diagrams/generated/06-service-discovery-flow.svg)
+
 **Source:** `docs/diagrams/06-service-discovery-flow.mmd`
 
 The above diagram illustrates the service discovery mechanism. Each microservice registers itself with the Discovery Server and periodically sends heartbeat messages to indicate that it is healthy. When the API Gateway needs to forward a request, it queries Eureka to obtain a healthy service instance, enabling dynamic routing and client-side load balancing.
@@ -254,6 +266,8 @@ This approach simplifies configuration management, supports multiple environment
 ### Figure 7: Configuration Management Flow
 
 **Purpose:** Illustrates how configuration is loaded from the Config Server during application startup.
+
+![Config Server Flow](diagrams/generated/07-config-server-flow.svg)
 
 **Source:** `docs/diagrams/07-config-server-flow.mmd`
 
@@ -323,6 +337,8 @@ Characteristics:
 
 **Purpose:** Illustrates synchronous REST communication and asynchronous Kafka-based communication between microservices.
 
+![Interservice Communication](diagrams/generated/08-interservice-communication.svg)
+
 **Source:** `docs/diagrams/08-interservice-communication.mmd`
 
 The above diagram illustrates the communication model adopted by the Smart Ride Booking Platform. REST APIs are used for synchronous request-response interactions between services, while Apache Kafka enables asynchronous event-driven communication for background processing such as notifications and business events.
@@ -367,6 +383,8 @@ Each database is independently deployable, scalable, and maintainable, reducing 
 ### Figure 9: Database Architecture
 
 **Purpose:** Illustrates the Database per Service pattern adopted by the platform.
+
+![Database Architecture](diagrams/generated/09-database-architecture.svg)
 
 **Source:** `docs/diagrams/09-database-architecture.mmd`
 
@@ -422,6 +440,8 @@ The following data is suitable for caching:
 ### Figure 10: Cache-Aside Caching Pattern
 
 **Purpose:** Illustrates how microservices interact with Redis before accessing the database.
+
+![Redis Caching Flow](diagrams/generated/10-redis-caching-flow.svg)
 
 **Source:** `docs/diagrams/10-redis-caching-flow.mmd`
 
@@ -484,6 +504,8 @@ This architecture allows multiple services to react to the same business event w
 ### Figure 11: Event-Driven Architecture
 
 **Purpose:** Illustrates asynchronous communication between producer and consumer microservices using Apache Kafka.
+
+![Event Driven Architecture](diagrams/generated/11-event-driven-architecture.svg)
 
 **Source:** `docs/diagrams/11-event-driven-architecture.mmd`
 
@@ -548,6 +570,8 @@ The API Gateway is responsible for:
 ### Figure 12: API Gateway Architecture
 
 **Purpose:** Illustrates how the API Gateway routes client requests to backend microservices.
+
+![Api Gateway Architecture](diagrams/generated/12-api-gateway-architecture.svg)
 
 **Source:** `docs/diagrams/12-api-gateway-architecture.mmd`
 
@@ -644,6 +668,8 @@ Grafana connects to Prometheus and provides dashboards for monitoring applicatio
 
 **Purpose:** Illustrates the monitoring and observability pipeline of the Smart Ride Booking Platform.
 
+![Monitoring Architecture](diagrams/generated/13-monitoring-architecture.svg)
+
 **Source:** `docs/diagrams/13-monitoring-architecture.mmd`
 
 The above diagram illustrates the monitoring pipeline. Microservices expose operational metrics through Spring Boot Actuator. Micrometer collects and instruments these metrics, Prometheus periodically scrapes and stores them, and Grafana visualizes the collected metrics through dashboards for operational monitoring.
@@ -724,6 +750,8 @@ Kibana provides dashboards for log visualization, searching, filtering, and trou
 
 **Purpose:** Illustrates how application logs are collected, processed, stored, and visualized.
 
+![Centralized Logging Architecture](diagrams/generated/14-centralized-logging-architecture.svg)
+
 **Source:** `docs/diagrams/14-centralized-logging-architecture.mmd`
 
 The above diagram illustrates the centralized logging architecture. Each microservice generates structured application logs that are collected by Logstash. The logs are then processed and indexed in Elasticsearch, where they can be searched, filtered, and visualized through Kibana dashboards.
@@ -792,6 +820,8 @@ Apache Kafka decouples producer and consumer services. If a consumer becomes tem
 
 **Purpose:** Illustrates how the platform handles service failures using health monitoring, load balancing, retries, and circuit breakers.
 
+![Fault Tolerance Architecture](diagrams/generated/15-fault-tolerance-architecture.svg)
+
 **Source:** `docs/diagrams/15-fault-tolerance-architecture.mmd`
 
 The above diagram illustrates the platform's fault tolerance strategy. Requests are distributed across healthy service instances by Spring Cloud LoadBalancer. If a service instance becomes unavailable, the Circuit Breaker prevents repeated calls to the failed instance, while healthy instances continue serving requests. This minimizes cascading failures and improves overall system resilience.
@@ -840,6 +870,8 @@ The platform applies security at multiple layers:
 ### Figure 16: Security Architecture
 
 **Purpose:** Illustrates the security flow from the client to the backend microservices.
+
+![Security Architecture](diagrams/generated/16-security-architecture.svg)
 
 **Source:** `docs/diagrams/16-security-architecture.mmd`
 
@@ -915,6 +947,8 @@ The development lifecycle follows the Git Flow branching strategy.
 ### Figure 17: CI/CD Pipeline
 
 **Purpose:** Illustrates the automated software delivery pipeline.
+
+![Cicd Pipeline](diagrams/generated/17-cicd-pipeline.svg)
 
 **Source:** `docs/diagrams/17-cicd-pipeline.mmd`
 
@@ -993,6 +1027,8 @@ The following enhancements are planned for future iterations of the platform.
 ### Figure 18: Future Architecture Roadmap
 
 **Purpose:** Illustrates the planned evolution of the Smart Ride Booking Platform.
+
+![Future Roadmap](diagrams/generated/18-future-roadmap.svg)
 
 **Source:** `docs/diagrams/18-future-roadmap.mmd`
 

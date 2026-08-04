@@ -56,6 +56,8 @@ The platform is designed to be horizontally scalable, fault tolerant, and cloud-
 
 ### Figure 1: High-Level Architecture
 
+![High Level Architecture](diagrams/generated/01-high-level-architecture.svg)
+
 **Source:** `docs/diagrams/01-high-level-architecture.mmd`
 
 The above diagram illustrates the overall architecture of the Smart Ride Booking Platform. Client requests enter through the API Gateway, which uses the Discovery Server to locate available service instances. Configuration is centrally managed by the Config Server, while each microservice owns its own database. Apache Kafka enables asynchronous event-driven communication between services, improving scalability and fault tolerance.
@@ -238,6 +240,8 @@ Using event-driven communication improves scalability, fault tolerance, retry ca
 
 ### Figure 2: Service Communication Pattern
 
+![Communication Pattern](diagrams/generated/02-communication-pattern.svg)
+
 **Source:** `docs/diagrams/02-communication-pattern.mmd`
 
 The above diagram illustrates the communication model used by the platform. Client requests follow synchronous REST-based communication through the API Gateway, while business events are exchanged asynchronously using Apache Kafka. This hybrid communication model ensures low latency for user requests and loose coupling between microservices.
@@ -268,6 +272,8 @@ Each service is responsible for maintaining its own data model and does not dire
 | Notification Service | notification_db |
 
 ### Figure 3: Database per Service Architecture
+
+![Database Architecture](diagrams/generated/03-database-architecture.svg)
 
 **Source:** `docs/diagrams/03-database-architecture.mmd`
 
@@ -301,6 +307,8 @@ The Smart Ride Booking Platform follows a layered security model to protect APIs
 
 ### Figure 4: Authentication Flow
 
+![Authentication Flow](diagrams/generated/04-authentication-flow.svg)
+
 **Source:** `docs/diagrams/04-authentication-flow.mmd`
 
 The above sequence diagram illustrates the authentication process used by the platform. A user first authenticates through the User Service to obtain a JWT access token. Subsequent requests include this token, which is validated by the API Gateway before the request is forwarded to the appropriate downstream microservice.
@@ -325,6 +333,8 @@ Application configuration is fetched from the Config Server during startup, whil
 - PostgreSQL databases are deployed independently for each microservice.
 
 ### Figure 5: Deployment Architecture
+
+![Deployment Architecture](diagrams/generated/05-deployment-architecture.svg)
 
 **Source:** `docs/diagrams/05-deployment-architecture.mmd`
 
