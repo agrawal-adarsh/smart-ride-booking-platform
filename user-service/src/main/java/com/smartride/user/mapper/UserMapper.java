@@ -3,8 +3,6 @@ package com.smartride.user.mapper;
 import com.smartride.user.dto.request.RegisterUserRequest;
 import com.smartride.user.dto.response.UserResponse;
 import com.smartride.user.entity.User;
-import com.smartride.user.enums.UserRole;
-import com.smartride.user.enums.UserStatus;
 
 public final class UserMapper {
 
@@ -19,13 +17,6 @@ public final class UserMapper {
         user.setLastName(request.getLastName());
         user.setEmail(request.getEmail());
         user.setMobileNumber(request.getMobileNumber());
-
-        // Password hashing Security Sprint me hoga.
-        user.setPasswordHash(request.getPassword());
-
-        // Default values
-        user.setRole(UserRole.CUSTOMER);
-        user.setStatus(UserStatus.ACTIVE);
 
         return user;
     }
