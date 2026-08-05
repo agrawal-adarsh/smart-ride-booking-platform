@@ -25,11 +25,15 @@ public class UserServiceImpl implements UserService {
     public UserResponse register(RegisterUserRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new ConflictException(ErrorCodes.USER_EMAIL_ALREADY_EXISTS,request.getEmail());
+            throw new ConflictException(
+                    ErrorCodes.USER_EMAIL_ALREADY_EXISTS,
+                    "Email already registered.");
         }
 
         if (userRepository.existsByMobileNumber(request.getMobileNumber())) {
-            throw new ConflictException(ErrorCodes.USER_MOBILE_ALREADY_EXISTS,request.getMobileNumber());
+            throw new ConflictException(
+                    ErrorCodes.USER_MOBILE_ALREADY_EXISTS,
+                    "Mobile number already registered.");
         }
 
         User user = UserMapper.toEntity(request);
