@@ -9,6 +9,8 @@ import com.smartride.user.mapper.UserMapper;
 import com.smartride.user.repository.UserRepository;
 import com.smartride.user.service.UserService;
 import org.springframework.stereotype.Service;
+import com.smartride.user.exception.EmailAlreadyExistsException;
+import com.smartride.user.exception.MobileNumberAlreadyExistsException;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -23,11 +25,11 @@ public class UserServiceImpl implements UserService {
     public UserResponse register(RegisterUserRequest request) {
 
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already registered.");
+            throw new EmailAlreadyExistsException(request.getEmail());
         }
 
         if (userRepository.existsByMobileNumber(request.getMobileNumber())) {
-            throw new IllegalArgumentException("Mobile number already registered.");
+            throw new MobileNumberAlreadyExistsException(request.getMobileNumber());
         }
 
         User user = UserMapper.toEntity(request);
